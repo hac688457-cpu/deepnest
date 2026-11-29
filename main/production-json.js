@@ -63,7 +63,7 @@ function parse(text) {
                 !Array.isArray(op.axis_flat) || op.axis_flat.length !== 2 ||
                 !op.axis_flat.every((v, i) => equal(v, [axis[i][0]+dx,axis[i][1]+dy,0]))) fail();
             // Internal contract: per-source-part open line operations in parser units, with layer.
-            lines.push({layer:'MITER_CUT', replacesEdge:op.end, points:op.axis_local.map(v => ({x:v[0], y:-v[1]}))});
+            lines.push({layer:'MITER_CUT', points:axis.map(v => ({x:v[0], y:-v[1]}))});
         });
         if (p.operations.reduce((sum, op) => sum + op.offset, 0) >= w) fail();
         return {partId:p.part_id, width:w, height:h, lines};
@@ -89,11 +89,8 @@ function importProduction(deepnest, text, filename, scale) {
             part.quantity = 1;
             part.productionId = `${batch}:${record.partId}`;
             part.partId = record.partId;
-            const freezePoints = points => Object.freeze(points.map(p => Object.freeze({x:p.x*factor,y:p.y*factor})));
-            part.machining = Object.freeze({version:1,
-                cutOutline:freezePoints([{x:0,y:0},{x:record.width,y:0},{x:record.width,y:-record.height},{x:0,y:-record.height}]),
-                lines:Object.freeze(record.lines.map(line => Object.freeze({layer:line.layer, replacesEdge:line.replacesEdge,
-                    points:freezePoints(line.points)})))});
+            part.machining = Object.freeze({version:1, lines:Object.freeze(record.lines.map(line => Object.freeze({layer:line.layer,
+                points:Object.freeze(line.points.map(p => Object.freeze({x:p.x*factor,y:p.y*factor})))})))});
         });
         const parts = deepnest.parts.slice(oldParts);
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

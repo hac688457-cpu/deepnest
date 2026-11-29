@@ -1,47 +1,3 @@
-// Only adapter-tagged operations replace edges; generic internal lines stay additive.
-function splitOuter(points, closed, machining, mm) {
-    const fail = () => { throw Error('Invalid cut edge metadata or production outline'); };
-    const valid = p => p && Number.isFinite(p.x) && Number.isFinite(p.y);
-    const same = (a,b) => valid(a) && valid(b) && Math.hypot(a.x-b.x,a.y-b.y)*mm <= 1e-6;
-    const outline = machining.cutOutline;
-    if (!closed || !Array.isArray(outline) || outline.length !== 4 || points.length !== 4 ||
-        !outline.every(valid) || !points.every(valid)) fail();
-    const [a,b,c,d] = outline;
-    if (!(b.x>a.x && a.y>d.y) || !same(a,{x:d.x,y:b.y}) || !same(c,{x:b.x,y:d.y})) fail();
-    // Accept parser start-point/winding changes, but require each authoritative edge exactly once.
-    const indices = points.map(p => {
-        const matches = outline.map((q,i) => same(p,q) ? i : -1).filter(i => i>=0);
-        if (matches.length !== 1) fail();
-        return matches[0];
-    });
-    if (new Set(indices).size !== 4 || indices.some((v,i) => ![1,3].includes((indices[(i+1)%4]-v+4)%4))) fail();
-    const removed = new Set();
-    machining.lines.forEach(line => {
-        if (line.replacesEdge === undefined) return;
-        const edge = line.replacesEdge === 'start' ? 3 : line.replacesEdge === 'end' ? 1 : -1;
-        if (edge < 0 || removed.has(edge) || line.layer !== 'MITER_CUT' || !Array.isArray(line.points) || line.points.length !== 2) fail();
-        const [p,q] = line.points, r=outline[edge], s=outline[(edge+1)%4];
-        if (!((same(p,r) && same(q,s)) || (same(p,s) && same(q,r)))) fail();
-        removed.add(edge);
-    });
-    // This rectangle order is CCW after SVG-to-DXF Y inversion; rigid placement preserves it.
-    if (!removed.size) return [{points:outline, closed:true}];
-    const paths = [];
-    let run = [];
-    const start = [...removed][0];
-    for (let step=1; step<=4; step++) {
-        const i=(start+step)%4;
-        if (removed.has(i)) {
-            if (run.length) paths.push({points:run, closed:false});
-            run=[];
-        } else {
-            if (!run.length) run.push(outline[i]);
-            run.push(outline[(i+1)%4]);
-        }
-    }
-    return paths;
-}
-
 // Export the already cleaned SVG geometry in the same coordinates as the nest.
 function cncDxf(nest, parts, scale, withSheets, sheetGap, parser, geometry) {
     const mm = 25.4 / Number(scale);
@@ -49,7 +5,7 @@ function cncDxf(nest, parts, scale, withSheets, sheetGap, parser, geometry) {
     const entities = [];
     const layers = new Set();
     let height = 0;
-    const emit = (element, layer, transform, requireClosed, machining) => {
+    const emit = (element, layer, transform, requireClosed) => {
         const tag = element.tagName.toLowerCase();
         let points = [], closed = false;
         const add = p => {
@@ -103,13 +59,9 @@ function cncDxf(nest, parts, scale, withSheets, sheetGap, parser, geometry) {
         if (requireClosed && !closed) throw Error('Open outer contour on ' + layer);
         if (points.some(p => !Number.isFinite(p.x) || !Number.isFinite(p.y))) throw Error('Invalid geometry in ' + tag);
         if (points.length < (closed ? 3 : 2)) throw Error('Degenerate contour on ' + layer);
-        let paths = [{points, closed}];
-        if (machining) paths = splitOuter(points, closed, machining, mm);
-        paths.forEach(({points, closed}) => {
-            const output = points.map(p => transform(p)).map(p => ({x:p.x*mm, y:-p.y*mm}));
-            layers.add(layer);
-            entities.push(['0','POLYLINE','8',layer,'66','1','70',closed ? '1' : '0','10','0','20','0','30','0', ...output.flatMap(p => ['0','VERTEX','8',layer,'10',String(p.x),'20',String(p.y),'30','0']), '0','SEQEND','8',layer].join('\n'));
-        });
+        const output = points.map(p => transform(p)).map(p => ({x:p.x*mm, y:-p.y*mm}));
+        layers.add(layer);
+        entities.push(['0','POLYLINE','8',layer,'66','1','70',closed ? '1' : '0','10','0','20','0','30','0', ...output.flatMap(p => ['0','VERTEX','8',layer,'10',String(p.x),'20',String(p.y),'30','0']), '0','SEQEND','8',layer].join('\n'));
     };
     nest.placements.forEach((sheet, sheetIndex) => {
         const source = parts[sheet.sheet], bounds = source.bounds;
@@ -119,15 +71,9 @@ function cncDxf(nest, parts, scale, withSheets, sheetGap, parser, geometry) {
             const a = placement.rotation * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
             const part = parts[placement.source];
             const transform = p => ({x:p.x*c-p.y*s+placement.x+sx, y:p.x*s+p.y*c+placement.y+sy});
-            if (part.machining) {
-                const m = part.machining;
-                if (!Array.isArray(m.lines) || (m.cutOutline !== undefined && (m.version !== 1 || part.svgelements.length !== 1)) ||
-                    m.lines.some(line => !line || (line.replacesEdge !== undefined && m.cutOutline === undefined))) throw Error('Invalid cut edge metadata');
-            }
-            part.svgelements.forEach((e, i) => emit(e, part.machining ? 'OUTER_CUT' : `PART_${sheetIndex+1}_${partIndex+1}`, transform, i === 0,
-                part.machining?.cutOutline !== undefined ? part.machining : null));
+            part.svgelements.forEach((e, i) => emit(e, part.machining ? 'OUTER_CUT' : `PART_${sheetIndex+1}_${partIndex+1}`, transform, i === 0));
             if (part.machining) part.machining.lines.forEach(line => {
-                if (typeof line.layer !== 'string' || !/^[A-Z][A-Z0-9_]{0,63}$/.test(line.layer) || !Array.isArray(line.points) || line.points.length !== 2) throw Error('Unsupported machining line');
+                if (typeof line.layer !== 'string' || !/^[A-Z][A-Z0-9_]{0,63}$/.test(line.layer) || line.points.length !== 2) throw Error('Unsupported machining line');
                 const [a,b] = line.points.map(transform).map(p => ({x:p.x*mm,y:-p.y*mm}));
                 if (![a.x,a.y,b.x,b.y].every(Number.isFinite)) throw Error('Invalid machining coordinates');
                 layers.add(line.layer);
