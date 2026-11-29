@@ -7,8 +7,9 @@ assert(build && path.isAbsolute(build),'DEEPNEST_APP must select the isolated te
 const scenario=process.env.CASE || 'default';
 const inch=process.env.UNITS==='inch';
 const displayed=x=>String(inch?x/25.4:x);
-fs.mkdirSync('/tmp/deepnest-multi-tool',{recursive:true});
-const root=fs.mkdtempSync('/tmp/deepnest-multi-tool/electron-'+scenario+'-');
+const testRoot=process.env.PRODUCTION_TEST_ROOT || '/tmp/deepnest-multi-tool';
+fs.mkdirSync(testRoot,{recursive:true});
+const root=fs.mkdtempSync(path.join(testRoot,'electron-'+scenario+'-'));
 const out=path.join(root,'output');fs.mkdirSync(out);
 for(const d of ['home','config','cache','run']) fs.mkdirSync(path.join(root,d));
 const fixture=path.join(__dirname,'fixtures/honeycomb',scenario+'.json');
@@ -46,6 +47,12 @@ if(scenario==='mixed') {
   assert.equal(await page.evaluate(()=>window.DeepNest.parts.length),scenario==='default'?36:21);
   const state=await page.evaluate(()=>window.DeepNest.parts.filter(p=>p.machining).map(p=>({id:p.productionId,part:p.partId,lines:p.machining.lines.length,width:p.bounds.width,height:p.bounds.height})));
   assert.equal(new Set(state.map(p=>p.id)).size,state.length);
+  assert(await page.evaluate(()=>window.DeepNest.parts.filter(p=>p.machining).every(p=>{
+    const m=p.machining;
+    return Object.isFrozen(m) && Object.isFrozen(m.cutOutline) && m.cutOutline.every(Object.isFrozen) &&
+      Object.isFrozen(m.lines) && m.lines.every(l=>Object.isFrozen(l) && ['start','end'].includes(l.replacesEdge) &&
+        Object.isFrozen(l.points) && l.points.every(Object.isFrozen));
+  })),'Adapter replacement metadata must be deeply immutable');
   if(scenario==='mixed') {
     assert.deepEqual(state.slice(-4).map(p=>p.lines),[0,1,1,2]);
     // Real table sorting before nesting preserves source-object operation associations.
@@ -91,6 +98,20 @@ if(scenario==='mixed') {
   await page.click('#export');await page.locator('#exportcncdxf').click();
   await page.click('#export');await page.locator('#exportcncdxfsheets').click();
   assert(fs.existsSync(path.join(out,'combined.dxf')));assert(fs.existsSync(path.join(out,'sheet_01.dxf')));
+  // Invalid cut metadata must refuse both real menu exports before any file is written.
+  const refused=path.join(root,'refused');fs.mkdirSync(refused);
+  await app.evaluate(({dialog},out)=>{dialog.showSaveDialogSync=()=>out+'/refused.dxf';dialog.showOpenDialogSync=()=>[out];},refused);
+  await page.evaluate(()=>{
+    const p=window.DeepNest.parts.find(p=>p.machining?.lines.length);
+    window.testMachining=p.machining;
+    p.machining=JSON.parse(JSON.stringify(p.machining));p.machining.lines[0].replacesEdge='unknown';
+  });
+  await page.click('#export');await page.locator('#exportcncdxf').click();
+  await page.click('#export');await page.locator('#exportcncdxfsheets').click();
+  assert.deepEqual(fs.readdirSync(refused),[],'Invalid replacement metadata wrote partial files');
+  await page.evaluate(()=>{
+    const p=window.DeepNest.parts.find(p=>p.machining?.lines.length);p.machining=window.testMachining;delete window.testMachining;
+  });
   // Legacy menu actions must refuse before invoking a conversion server or writing outlines.
   for(const selector of ['#exportsvg','#exportdxf','#exportjson']) {await page.click('#export');await page.locator(selector).click();}
   assert(!fs.existsSync(path.join(out,'combined.dxf.svg')));
