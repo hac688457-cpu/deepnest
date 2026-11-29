@@ -1013,6 +1013,10 @@ export class DeepNest {
       this.nests.pop();
     }*/
 
+    const machiningState = this.parts.some(p => p.machining)
+      ? require("./production-json.js").state(this.parts, config.scale) : undefined;
+    if (this.parts.some(p => p.machining && p.sheet)) throw Error("Production parts cannot be used as sheets");
+
     // send only bare essentials through ipc
     for (var i = 0; i < this.parts.length; i++) {
       parts.push({
@@ -1125,6 +1129,8 @@ export class DeepNest {
       }
       this.GA.population[payload.index].processing = false;
       this.GA.population[payload.index].fitness = payload.fitness;
+
+      if (machiningState) payload.machiningState = machiningState;
 
       // render placement
       if (this.nests.length == 0 || this.nests[0].fitness > payload.fitness) {

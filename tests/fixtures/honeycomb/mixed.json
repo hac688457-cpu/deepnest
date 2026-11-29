@@ -1,0 +1,3399 @@
+{
+  "model": "honeycomb_shelf",
+  "model_version": 2,
+  "production_schema_version": 1,
+  "units": "mm",
+  "production_ready": false,
+  "parameters": {
+    "H": 400.0,
+    "t": 18.0,
+    "D": 200.0,
+    "ROWS": 2,
+    "COLS": 2,
+    "FIRST_ROW": "top",
+    "FIRST_COL": "left",
+    "GRID_STATE": "",
+    "EXCLUDED_CELLS": "[]",
+    "MODIFY_ENABLED": true,
+    "PANEL_LEFT": true,
+    "PANEL_RIGHT": true,
+    "PANEL_TOP": true,
+    "PANEL_BOTTOM": true,
+    "BASE_ENABLED": false,
+    "BASE_MODE": "full_width",
+    "BASE_SIDE": 0.0,
+    "BASE_FRONT": 0.0,
+    "BASE_REAR": 0.0,
+    "OUTPUT_DIR": "/home/abd/Downloads/honeycomb_shelf",
+    "VIEW_MODE": "composition"
+  },
+  "overall_dimensions": {
+    "width": 613.3502691896258,
+    "depth": 200.0,
+    "height": 636.0
+  },
+  "counts": {
+    "total_parts": 16,
+    "boards": 12,
+    "panels": 4,
+    "full_cells": 2,
+    "half_cells": 2,
+    "base": 0
+  },
+  "tool_assumption": {
+    "included_angle_deg": 60,
+    "min_cutting_diameter": 20.78460969082653,
+    "min_working_height": 18.0,
+    "bevel_width": 10.392304845413266,
+    "lateral_overrun": 10.392304845413266
+  },
+  "layout": "source_rows_no_nesting_no_technological_spacing",
+  "warnings": [
+    "Одна установка: наружная длинная лицевая сторона вниз, внутренняя короткая вверх; Z=0…t.",
+    "Сначала угловая фреза, затем внешний контур концевой с внешней компенсацией в CAM. G-code и траектории не создаются.",
+    "Расчёт для идеальной острой V-фрезы 60°. Плоская вершина, реальный диаметр/высота, хвостовик/зажим, выход вдоль концов и удержание требуют корректировки в CAM и пробного реза.",
+    "Нужное пространство зависит от фактического инструмента и соседних операций. Боковой выход V-фрезы не задаёт достаточный зазор между деталями; расстояния nesting и режимы выбирает пользователь.",
+    "SVG и outlines DXF — только заготовки. Deepnest не обязан переносить MITER_CUT или ID: после раскладки перенесите линии тем же преобразованием и сопоставьте part ID в CAM. Двухслойный DXF — исходная технологическая раскладка, не готовый перенесённый раскрой.",
+    "На реальном ЧПУ не проверено; production_ready=false до пробной обработки."
+  ],
+  "parts": [
+    {
+      "part_id": "module_0_1_board_1",
+      "role": "miter_board",
+      "cell": [
+        0,
+        1
+      ],
+      "cell_type": "full",
+      "edge": 1,
+      "stock_size": [
+        230.94010767585024,
+        200.0,
+        18.0
+      ],
+      "thickness": 18.0,
+      "outline_local": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585024,
+          0.0
+        ],
+        [
+          230.94010767585024,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "outline_flat": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585024,
+          0.0
+        ],
+        [
+          230.94010767585024,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "operations": [
+        {
+          "end": "start",
+          "kind": "straight",
+          "bevel_angle_from_vertical_deg": 0,
+          "tool_included_angle_deg": null,
+          "material_side": "+u",
+          "offset": 0.0,
+          "tip_depth_from_top": null,
+          "axis_local": null,
+          "axis_flat": null,
+          "order": 2,
+          "layer": "OUTER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        },
+        {
+          "end": "end",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "-u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              230.94010767585024,
+              0.0,
+              0.0
+            ],
+            [
+              230.94010767585024,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              230.94010767585024,
+              0.0,
+              0.0
+            ],
+            [
+              230.94010767585024,
+              200.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        }
+      ],
+      "section_uw": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585024,
+          0.0
+        ],
+        [
+          220.54780283043698,
+          18.0
+        ],
+        [
+          0.0,
+          18.0
+        ]
+      ],
+      "section_area": 4063.391194556585,
+      "volume": 812678.238911317,
+      "local_to_world": [
+        [
+          -1.0,
+          0.0,
+          -0.0,
+          288.6751345948129
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          618.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_origin": [
+        288.6751345948129,
+        0.0,
+        618.0
+      ],
+      "world_rotation_columns_uvw": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "local_to_flat": [
+        [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "outer_cut_order": 2,
+      "outer_cut_compensation": "external_in_CAM"
+    },
+    {
+      "part_id": "module_0_1_board_2",
+      "role": "miter_board",
+      "cell": [
+        0,
+        1
+      ],
+      "cell_type": "full",
+      "edge": 2,
+      "stock_size": [
+        230.94010767585033,
+        200.0,
+        18.0
+      ],
+      "thickness": 18.0,
+      "outline_local": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585033,
+          0.0
+        ],
+        [
+          230.94010767585033,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "outline_flat": [
+        [
+          0.0,
+          200.0
+        ],
+        [
+          230.94010767585033,
+          200.0
+        ],
+        [
+          230.94010767585033,
+          400.0
+        ],
+        [
+          0.0,
+          400.0
+        ]
+      ],
+      "operations": [
+        {
+          "end": "start",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "+u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              0.0,
+              200.0,
+              0.0
+            ],
+            [
+              0.0,
+              400.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        },
+        {
+          "end": "end",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "-u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              230.94010767585033,
+              0.0,
+              0.0
+            ],
+            [
+              230.94010767585033,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              230.94010767585033,
+              200.0,
+              0.0
+            ],
+            [
+              230.94010767585033,
+              400.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        }
+      ],
+      "section_uw": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585033,
+          0.0
+        ],
+        [
+          220.54780283043706,
+          18.0
+        ],
+        [
+          10.392304845413266,
+          18.0
+        ]
+      ],
+      "section_area": 3969.8604509478673,
+      "volume": 793972.0901895735,
+      "local_to_world": [
+        [
+          -0.5000000000000002,
+          0.0,
+          0.8660254037844386,
+          57.735026918962646
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          0.0,
+          -0.5000000000000002,
+          618.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_origin": [
+        57.735026918962646,
+        0.0,
+        618.0
+      ],
+      "world_rotation_columns_uvw": [
+        [
+          -0.5000000000000002,
+          0.0,
+          -0.8660254037844386
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          0.0,
+          -0.5000000000000002
+        ]
+      ],
+      "local_to_flat": [
+        [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          200.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "outer_cut_order": 2,
+      "outer_cut_compensation": "external_in_CAM"
+    },
+    {
+      "part_id": "module_0_1_board_3",
+      "role": "miter_board",
+      "cell": [
+        0,
+        1
+      ],
+      "cell_type": "full",
+      "edge": 3,
+      "stock_size": [
+        230.94010767585021,
+        200.0,
+        18.0
+      ],
+      "thickness": 18.0,
+      "outline_local": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585021,
+          0.0
+        ],
+        [
+          230.94010767585021,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "outline_flat": [
+        [
+          0.0,
+          400.0
+        ],
+        [
+          230.94010767585021,
+          400.0
+        ],
+        [
+          230.94010767585021,
+          600.0
+        ],
+        [
+          0.0,
+          600.0
+        ]
+      ],
+      "operations": [
+        {
+          "end": "start",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "+u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              0.0,
+              400.0,
+              0.0
+            ],
+            [
+              0.0,
+              600.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        },
+        {
+          "end": "end",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "-u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              230.94010767585021,
+              0.0,
+              0.0
+            ],
+            [
+              230.94010767585021,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              230.94010767585021,
+              400.0,
+              0.0
+            ],
+            [
+              230.94010767585021,
+              600.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        }
+      ],
+      "section_uw": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585021,
+          0.0
+        ],
+        [
+          220.54780283043695,
+          18.0
+        ],
+        [
+          10.392304845413266,
+          18.0
+        ]
+      ],
+      "section_area": 3969.860450947865,
+      "volume": 793972.090189573,
+      "local_to_world": [
+        [
+          0.49999999999999983,
+          0.0,
+          0.8660254037844387,
+          -57.735026918962575
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.8660254037844387,
+          0.0,
+          0.49999999999999983,
+          418.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_origin": [
+        -57.735026918962575,
+        0.0,
+        418.0
+      ],
+      "world_rotation_columns_uvw": [
+        [
+          0.49999999999999983,
+          0.0,
+          -0.8660254037844387
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.8660254037844387,
+          0.0,
+          0.49999999999999983
+        ]
+      ],
+      "local_to_flat": [
+        [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          400.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "outer_cut_order": 2,
+      "outer_cut_compensation": "external_in_CAM"
+    },
+    {
+      "part_id": "module_0_1_board_4",
+      "role": "miter_board",
+      "cell": [
+        0,
+        1
+      ],
+      "cell_type": "full",
+      "edge": 4,
+      "stock_size": [
+        230.9401076758504,
+        200.0,
+        18.0
+      ],
+      "thickness": 18.0,
+      "outline_local": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.9401076758504,
+          0.0
+        ],
+        [
+          230.9401076758504,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "outline_flat": [
+        [
+          0.0,
+          600.0
+        ],
+        [
+          230.9401076758504,
+          600.0
+        ],
+        [
+          230.9401076758504,
+          800.0
+        ],
+        [
+          0.0,
+          800.0
+        ]
+      ],
+      "operations": [
+        {
+          "end": "start",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "+u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              0.0,
+              600.0,
+              0.0
+            ],
+            [
+              0.0,
+              800.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        },
+        {
+          "end": "end",
+          "kind": "straight",
+          "bevel_angle_from_vertical_deg": 0,
+          "tool_included_angle_deg": null,
+          "material_side": "-u",
+          "offset": 0.0,
+          "tip_depth_from_top": null,
+          "axis_local": null,
+          "axis_flat": null,
+          "order": 2,
+          "layer": "OUTER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        }
+      ],
+      "section_uw": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.9401076758504,
+          0.0
+        ],
+        [
+          230.9401076758504,
+          18.0
+        ],
+        [
+          10.392304845413266,
+          18.0
+        ]
+      ],
+      "section_area": 4063.391194556588,
+      "volume": 812678.2389113175,
+      "local_to_world": [
+        [
+          1.0,
+          0.0,
+          2.461392238570961e-16,
+          57.73502691896249
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.461392238570961e-16,
+          0.0,
+          1.0,
+          218.00000000000006
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_origin": [
+        57.73502691896249,
+        0.0,
+        218.00000000000006
+      ],
+      "world_rotation_columns_uvw": [
+        [
+          1.0,
+          0.0,
+          -2.461392238570961e-16
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          2.461392238570961e-16,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_to_flat": [
+        [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          600.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "outer_cut_order": 2,
+      "outer_cut_compensation": "external_in_CAM"
+    },
+    {
+      "part_id": "module_1_0_board_0",
+      "role": "miter_board",
+      "cell": [
+        1,
+        0
+      ],
+      "cell_type": "full",
+      "edge": 0,
+      "stock_size": [
+        230.9401076758503,
+        200.0,
+        18.0
+      ],
+      "thickness": 18.0,
+      "outline_local": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.9401076758503,
+          0.0
+        ],
+        [
+          230.9401076758503,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "outline_flat": [
+        [
+          0.0,
+          800.0
+        ],
+        [
+          230.9401076758503,
+          800.0
+        ],
+        [
+          230.9401076758503,
+          1000.0
+        ],
+        [
+          0.0,
+          1000.0
+        ]
+      ],
+      "operations": [
+        {
+          "end": "start",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "+u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              0.0,
+              800.0,
+              0.0
+            ],
+            [
+              0.0,
+              1000.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        },
+        {
+          "end": "end",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "-u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              230.9401076758503,
+              0.0,
+              0.0
+            ],
+            [
+              230.9401076758503,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              230.9401076758503,
+              800.0,
+              0.0
+            ],
+            [
+              230.9401076758503,
+              1000.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        }
+      ],
+      "section_uw": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.9401076758503,
+          0.0
+        ],
+        [
+          220.54780283043704,
+          18.0
+        ],
+        [
+          10.392304845413266,
+          18.0
+        ]
+      ],
+      "section_area": 3969.8604509478664,
+      "volume": 793972.0901895732,
+      "local_to_world": [
+        [
+          -0.49999999999999994,
+          0.0,
+          -0.8660254037844387,
+          57.735026918962575
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.8660254037844387,
+          0.0,
+          -0.49999999999999994,
+          218.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_origin": [
+        57.735026918962575,
+        0.0,
+        218.0
+      ],
+      "world_rotation_columns_uvw": [
+        [
+          -0.49999999999999994,
+          0.0,
+          0.8660254037844387
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -0.8660254037844387,
+          0.0,
+          -0.49999999999999994
+        ]
+      ],
+      "local_to_flat": [
+        [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          800.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "outer_cut_order": 2,
+      "outer_cut_compensation": "external_in_CAM"
+    },
+    {
+      "part_id": "module_1_0_board_1",
+      "role": "miter_board",
+      "cell": [
+        1,
+        0
+      ],
+      "cell_type": "full",
+      "edge": 1,
+      "stock_size": [
+        230.94010767585036,
+        200.0,
+        18.0
+      ],
+      "thickness": 18.0,
+      "outline_local": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585036,
+          0.0
+        ],
+        [
+          230.94010767585036,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "outline_flat": [
+        [
+          0.0,
+          1000.0
+        ],
+        [
+          230.94010767585036,
+          1000.0
+        ],
+        [
+          230.94010767585036,
+          1200.0
+        ],
+        [
+          0.0,
+          1200.0
+        ]
+      ],
+      "operations": [
+        {
+          "end": "start",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "+u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              0.0,
+              1000.0,
+              0.0
+            ],
+            [
+              0.0,
+              1200.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        },
+        {
+          "end": "end",
+          "kind": "straight",
+          "bevel_angle_from_vertical_deg": 0,
+          "tool_included_angle_deg": null,
+          "material_side": "-u",
+          "offset": 0.0,
+          "tip_depth_from_top": null,
+          "axis_local": null,
+          "axis_flat": null,
+          "order": 2,
+          "layer": "OUTER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        }
+      ],
+      "section_uw": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585036,
+          0.0
+        ],
+        [
+          230.94010767585036,
+          18.0
+        ],
+        [
+          10.392304845413266,
+          18.0
+        ]
+      ],
+      "section_area": 4063.391194556587,
+      "volume": 812678.2389113174,
+      "local_to_world": [
+        [
+          -1.0,
+          0.0,
+          -0.0,
+          -57.73502691896256
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          418.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_origin": [
+        -57.73502691896256,
+        0.0,
+        418.0
+      ],
+      "world_rotation_columns_uvw": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "local_to_flat": [
+        [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          1000.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "outer_cut_order": 2,
+      "outer_cut_compensation": "external_in_CAM"
+    },
+    {
+      "part_id": "module_1_0_board_4",
+      "role": "miter_board",
+      "cell": [
+        1,
+        0
+      ],
+      "cell_type": "full",
+      "edge": 4,
+      "stock_size": [
+        230.94010767585036,
+        200.0,
+        18.0
+      ],
+      "thickness": 18.0,
+      "outline_local": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585036,
+          0.0
+        ],
+        [
+          230.94010767585036,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "outline_flat": [
+        [
+          0.0,
+          1200.0
+        ],
+        [
+          230.94010767585036,
+          1200.0
+        ],
+        [
+          230.94010767585036,
+          1400.0
+        ],
+        [
+          0.0,
+          1400.0
+        ]
+      ],
+      "operations": [
+        {
+          "end": "start",
+          "kind": "straight",
+          "bevel_angle_from_vertical_deg": 0,
+          "tool_included_angle_deg": null,
+          "material_side": "+u",
+          "offset": 0.0,
+          "tip_depth_from_top": null,
+          "axis_local": null,
+          "axis_flat": null,
+          "order": 2,
+          "layer": "OUTER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        },
+        {
+          "end": "end",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "-u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              230.94010767585036,
+              0.0,
+              0.0
+            ],
+            [
+              230.94010767585036,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              230.94010767585036,
+              1200.0,
+              0.0
+            ],
+            [
+              230.94010767585036,
+              1400.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        }
+      ],
+      "section_uw": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585036,
+          0.0
+        ],
+        [
+          220.5478028304371,
+          18.0
+        ],
+        [
+          0.0,
+          18.0
+        ]
+      ],
+      "section_area": 4063.391194556587,
+      "volume": 812678.2389113174,
+      "local_to_world": [
+        [
+          1.0,
+          0.0,
+          2.4613922385709613e-16,
+          -288.6751345948129
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.4613922385709613e-16,
+          0.0,
+          1.0,
+          18.000000000000057
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_origin": [
+        -288.6751345948129,
+        0.0,
+        18.000000000000057
+      ],
+      "world_rotation_columns_uvw": [
+        [
+          1.0,
+          0.0,
+          -2.4613922385709613e-16
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          2.4613922385709613e-16,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_to_flat": [
+        [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          1200.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "outer_cut_order": 2,
+      "outer_cut_compensation": "external_in_CAM"
+    },
+    {
+      "part_id": "module_1_0_board_5",
+      "role": "miter_board",
+      "cell": [
+        1,
+        0
+      ],
+      "cell_type": "full",
+      "edge": 5,
+      "stock_size": [
+        230.9401076758503,
+        200.0,
+        18.0
+      ],
+      "thickness": 18.0,
+      "outline_local": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.9401076758503,
+          0.0
+        ],
+        [
+          230.9401076758503,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "outline_flat": [
+        [
+          0.0,
+          1400.0
+        ],
+        [
+          230.9401076758503,
+          1400.0
+        ],
+        [
+          230.9401076758503,
+          1600.0
+        ],
+        [
+          0.0,
+          1600.0
+        ]
+      ],
+      "operations": [
+        {
+          "end": "start",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "+u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              0.0,
+              1400.0,
+              0.0
+            ],
+            [
+              0.0,
+              1600.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        },
+        {
+          "end": "end",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "-u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              230.9401076758503,
+              0.0,
+              0.0
+            ],
+            [
+              230.9401076758503,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              230.9401076758503,
+              1400.0,
+              0.0
+            ],
+            [
+              230.9401076758503,
+              1600.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        }
+      ],
+      "section_uw": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.9401076758503,
+          0.0
+        ],
+        [
+          220.54780283043704,
+          18.0
+        ],
+        [
+          10.392304845413266,
+          18.0
+        ]
+      ],
+      "section_area": 3969.8604509478664,
+      "volume": 793972.0901895732,
+      "local_to_world": [
+        [
+          0.49999999999999994,
+          0.0,
+          -0.8660254037844387,
+          -57.73502691896256
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.8660254037844387,
+          0.0,
+          0.49999999999999994,
+          18.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_origin": [
+        -57.73502691896256,
+        0.0,
+        18.0
+      ],
+      "world_rotation_columns_uvw": [
+        [
+          0.49999999999999994,
+          0.0,
+          0.8660254037844387
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -0.8660254037844387,
+          0.0,
+          0.49999999999999994
+        ]
+      ],
+      "local_to_flat": [
+        [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          1400.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "outer_cut_order": 2,
+      "outer_cut_compensation": "external_in_CAM"
+    },
+    {
+      "part_id": "module_top_-1_0_board_4",
+      "role": "miter_board",
+      "cell": [
+        "top",
+        -1,
+        0
+      ],
+      "cell_type": "half",
+      "edge": 4,
+      "stock_size": [
+        230.94010767585036,
+        200.0,
+        18.0
+      ],
+      "thickness": 18.0,
+      "outline_local": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585036,
+          0.0
+        ],
+        [
+          230.94010767585036,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "outline_flat": [
+        [
+          0.0,
+          1600.0
+        ],
+        [
+          230.94010767585036,
+          1600.0
+        ],
+        [
+          230.94010767585036,
+          1800.0
+        ],
+        [
+          0.0,
+          1800.0
+        ]
+      ],
+      "operations": [
+        {
+          "end": "start",
+          "kind": "straight",
+          "bevel_angle_from_vertical_deg": 0,
+          "tool_included_angle_deg": null,
+          "material_side": "+u",
+          "offset": 0.0,
+          "tip_depth_from_top": null,
+          "axis_local": null,
+          "axis_flat": null,
+          "order": 2,
+          "layer": "OUTER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        },
+        {
+          "end": "end",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "-u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              230.94010767585036,
+              0.0,
+              0.0
+            ],
+            [
+              230.94010767585036,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              230.94010767585036,
+              1600.0,
+              0.0
+            ],
+            [
+              230.94010767585036,
+              1800.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        }
+      ],
+      "section_uw": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585036,
+          0.0
+        ],
+        [
+          220.5478028304371,
+          18.0
+        ],
+        [
+          0.0,
+          18.0
+        ]
+      ],
+      "section_area": 4063.391194556587,
+      "volume": 812678.2389113174,
+      "local_to_world": [
+        [
+          1.0,
+          0.0,
+          2.4613922385709613e-16,
+          -288.6751345948129
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.4613922385709613e-16,
+          0.0,
+          1.0,
+          418.00000000000006
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_origin": [
+        -288.6751345948129,
+        0.0,
+        418.00000000000006
+      ],
+      "world_rotation_columns_uvw": [
+        [
+          1.0,
+          0.0,
+          -2.4613922385709613e-16
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          2.4613922385709613e-16,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_to_flat": [
+        [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          1600.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "outer_cut_order": 2,
+      "outer_cut_compensation": "external_in_CAM"
+    },
+    {
+      "part_id": "module_top_-1_0_board_5",
+      "role": "miter_board",
+      "cell": [
+        "top",
+        -1,
+        0
+      ],
+      "cell_type": "half",
+      "edge": 5,
+      "stock_size": [
+        230.9401076758503,
+        200.0,
+        18.0
+      ],
+      "thickness": 18.0,
+      "outline_local": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.9401076758503,
+          0.0
+        ],
+        [
+          230.9401076758503,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "outline_flat": [
+        [
+          0.0,
+          1800.0
+        ],
+        [
+          230.9401076758503,
+          1800.0
+        ],
+        [
+          230.9401076758503,
+          2000.0
+        ],
+        [
+          0.0,
+          2000.0
+        ]
+      ],
+      "operations": [
+        {
+          "end": "start",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "+u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              0.0,
+              1800.0,
+              0.0
+            ],
+            [
+              0.0,
+              2000.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        },
+        {
+          "end": "end",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "-u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              230.9401076758503,
+              0.0,
+              0.0
+            ],
+            [
+              230.9401076758503,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              230.9401076758503,
+              1800.0,
+              0.0
+            ],
+            [
+              230.9401076758503,
+              2000.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        }
+      ],
+      "section_uw": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.9401076758503,
+          0.0
+        ],
+        [
+          220.54780283043704,
+          18.0
+        ],
+        [
+          10.392304845413266,
+          18.0
+        ]
+      ],
+      "section_area": 3969.8604509478664,
+      "volume": 793972.0901895732,
+      "local_to_world": [
+        [
+          0.49999999999999994,
+          0.0,
+          -0.8660254037844387,
+          -57.73502691896256
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.8660254037844387,
+          0.0,
+          0.49999999999999994,
+          418.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_origin": [
+        -57.73502691896256,
+        0.0,
+        418.0
+      ],
+      "world_rotation_columns_uvw": [
+        [
+          0.49999999999999994,
+          0.0,
+          0.8660254037844387
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -0.8660254037844387,
+          0.0,
+          0.49999999999999994
+        ]
+      ],
+      "local_to_flat": [
+        [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          1800.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "outer_cut_order": 2,
+      "outer_cut_compensation": "external_in_CAM"
+    },
+    {
+      "part_id": "module_bottom_2_1_board_1",
+      "role": "miter_board",
+      "cell": [
+        "bottom",
+        2,
+        1
+      ],
+      "cell_type": "half",
+      "edge": 1,
+      "stock_size": [
+        230.94010767585024,
+        200.0,
+        18.0
+      ],
+      "thickness": 18.0,
+      "outline_local": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585024,
+          0.0
+        ],
+        [
+          230.94010767585024,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "outline_flat": [
+        [
+          0.0,
+          2000.0
+        ],
+        [
+          230.94010767585024,
+          2000.0
+        ],
+        [
+          230.94010767585024,
+          2200.0
+        ],
+        [
+          0.0,
+          2200.0
+        ]
+      ],
+      "operations": [
+        {
+          "end": "start",
+          "kind": "straight",
+          "bevel_angle_from_vertical_deg": 0,
+          "tool_included_angle_deg": null,
+          "material_side": "+u",
+          "offset": 0.0,
+          "tip_depth_from_top": null,
+          "axis_local": null,
+          "axis_flat": null,
+          "order": 2,
+          "layer": "OUTER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        },
+        {
+          "end": "end",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "-u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              230.94010767585024,
+              0.0,
+              0.0
+            ],
+            [
+              230.94010767585024,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              230.94010767585024,
+              2000.0,
+              0.0
+            ],
+            [
+              230.94010767585024,
+              2200.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        }
+      ],
+      "section_uw": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585024,
+          0.0
+        ],
+        [
+          220.54780283043698,
+          18.0
+        ],
+        [
+          0.0,
+          18.0
+        ]
+      ],
+      "section_area": 4063.391194556585,
+      "volume": 812678.238911317,
+      "local_to_world": [
+        [
+          -1.0,
+          0.0,
+          -1.2306961192854812e-16,
+          288.6751345948129
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.2306961192854812e-16,
+          0.0,
+          -1.0,
+          218.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_origin": [
+        288.6751345948129,
+        0.0,
+        218.0
+      ],
+      "world_rotation_columns_uvw": [
+        [
+          -1.0,
+          0.0,
+          1.2306961192854812e-16
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -1.2306961192854812e-16,
+          0.0,
+          -1.0
+        ]
+      ],
+      "local_to_flat": [
+        [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          2000.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "outer_cut_order": 2,
+      "outer_cut_compensation": "external_in_CAM"
+    },
+    {
+      "part_id": "module_bottom_2_1_board_2",
+      "role": "miter_board",
+      "cell": [
+        "bottom",
+        2,
+        1
+      ],
+      "cell_type": "half",
+      "edge": 2,
+      "stock_size": [
+        230.94010767585036,
+        200.0,
+        18.0
+      ],
+      "thickness": 18.0,
+      "outline_local": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585036,
+          0.0
+        ],
+        [
+          230.94010767585036,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "outline_flat": [
+        [
+          0.0,
+          2200.0
+        ],
+        [
+          230.94010767585036,
+          2200.0
+        ],
+        [
+          230.94010767585036,
+          2400.0
+        ],
+        [
+          0.0,
+          2400.0
+        ]
+      ],
+      "operations": [
+        {
+          "end": "start",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "+u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              0.0,
+              2200.0,
+              0.0
+            ],
+            [
+              0.0,
+              2400.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        },
+        {
+          "end": "end",
+          "kind": "miter",
+          "bevel_angle_from_vertical_deg": 30,
+          "tool_included_angle_deg": 60,
+          "material_side": "-u",
+          "offset": 10.392304845413266,
+          "tip_depth_from_top": 18.0,
+          "axis_local": [
+            [
+              230.94010767585036,
+              0.0,
+              0.0
+            ],
+            [
+              230.94010767585036,
+              200.0,
+              0.0
+            ]
+          ],
+          "axis_flat": [
+            [
+              230.94010767585036,
+              2200.0,
+              0.0
+            ],
+            [
+              230.94010767585036,
+              2400.0,
+              0.0
+            ]
+          ],
+          "order": 1,
+          "layer": "MITER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        }
+      ],
+      "section_uw": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          230.94010767585036,
+          0.0
+        ],
+        [
+          220.5478028304371,
+          18.0
+        ],
+        [
+          10.392304845413266,
+          18.0
+        ]
+      ],
+      "section_area": 3969.860450947868,
+      "volume": 793972.0901895736,
+      "local_to_world": [
+        [
+          -0.5000000000000002,
+          0.0,
+          0.8660254037844386,
+          57.735026918962646
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          0.0,
+          -0.5000000000000002,
+          218.00000000000003
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_origin": [
+        57.735026918962646,
+        0.0,
+        218.00000000000003
+      ],
+      "world_rotation_columns_uvw": [
+        [
+          -0.5000000000000002,
+          0.0,
+          -0.8660254037844386
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          0.0,
+          -0.5000000000000002
+        ]
+      ],
+      "local_to_flat": [
+        [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          2200.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "outer_cut_order": 2,
+      "outer_cut_compensation": "external_in_CAM"
+    },
+    {
+      "part_id": "panel_left",
+      "role": "panel",
+      "cell": null,
+      "cell_type": null,
+      "edge": null,
+      "stock_size": [
+        636.0,
+        200.0,
+        18.0
+      ],
+      "thickness": 18.0,
+      "outline_local": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          636.0,
+          0.0
+        ],
+        [
+          636.0,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "outline_flat": [
+        [
+          0.0,
+          2400.0
+        ],
+        [
+          636.0,
+          2400.0
+        ],
+        [
+          636.0,
+          2600.0
+        ],
+        [
+          0.0,
+          2600.0
+        ]
+      ],
+      "operations": [
+        {
+          "end": "start",
+          "kind": "straight",
+          "bevel_angle_from_vertical_deg": 0,
+          "tool_included_angle_deg": null,
+          "material_side": "+u",
+          "offset": 0.0,
+          "tip_depth_from_top": null,
+          "axis_local": null,
+          "axis_flat": null,
+          "order": 2,
+          "layer": "OUTER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        },
+        {
+          "end": "end",
+          "kind": "straight",
+          "bevel_angle_from_vertical_deg": 0,
+          "tool_included_angle_deg": null,
+          "material_side": "-u",
+          "offset": 0.0,
+          "tip_depth_from_top": null,
+          "axis_local": null,
+          "axis_flat": null,
+          "order": 2,
+          "layer": "OUTER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        }
+      ],
+      "section_uw": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          636.0,
+          0.0
+        ],
+        [
+          636.0,
+          18.0
+        ],
+        [
+          0.0,
+          18.0
+        ]
+      ],
+      "section_area": 11448.0,
+      "volume": 2289600.0,
+      "local_to_world": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          -306.6751345948129
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          636.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_origin": [
+        -306.6751345948129,
+        0.0,
+        636.0
+      ],
+      "world_rotation_columns_uvw": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "local_to_flat": [
+        [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          2400.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "outer_cut_order": 2,
+      "outer_cut_compensation": "external_in_CAM"
+    },
+    {
+      "part_id": "panel_right",
+      "role": "panel",
+      "cell": null,
+      "cell_type": null,
+      "edge": null,
+      "stock_size": [
+        636.0,
+        200.0,
+        18.0
+      ],
+      "thickness": 18.0,
+      "outline_local": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          636.0,
+          0.0
+        ],
+        [
+          636.0,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "outline_flat": [
+        [
+          0.0,
+          2600.0
+        ],
+        [
+          636.0,
+          2600.0
+        ],
+        [
+          636.0,
+          2800.0
+        ],
+        [
+          0.0,
+          2800.0
+        ]
+      ],
+      "operations": [
+        {
+          "end": "start",
+          "kind": "straight",
+          "bevel_angle_from_vertical_deg": 0,
+          "tool_included_angle_deg": null,
+          "material_side": "+u",
+          "offset": 0.0,
+          "tip_depth_from_top": null,
+          "axis_local": null,
+          "axis_flat": null,
+          "order": 2,
+          "layer": "OUTER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        },
+        {
+          "end": "end",
+          "kind": "straight",
+          "bevel_angle_from_vertical_deg": 0,
+          "tool_included_angle_deg": null,
+          "material_side": "-u",
+          "offset": 0.0,
+          "tip_depth_from_top": null,
+          "axis_local": null,
+          "axis_flat": null,
+          "order": 2,
+          "layer": "OUTER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        }
+      ],
+      "section_uw": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          636.0,
+          0.0
+        ],
+        [
+          636.0,
+          18.0
+        ],
+        [
+          0.0,
+          18.0
+        ]
+      ],
+      "section_area": 11448.0,
+      "volume": 2289600.0,
+      "local_to_world": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          288.6751345948129
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          636.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_origin": [
+        288.6751345948129,
+        0.0,
+        636.0
+      ],
+      "world_rotation_columns_uvw": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "local_to_flat": [
+        [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          2600.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "outer_cut_order": 2,
+      "outer_cut_compensation": "external_in_CAM"
+    },
+    {
+      "part_id": "panel_top",
+      "role": "panel",
+      "cell": null,
+      "cell_type": null,
+      "edge": null,
+      "stock_size": [
+        577.3502691896258,
+        200.0,
+        18.0
+      ],
+      "thickness": 18.0,
+      "outline_local": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          577.3502691896258,
+          0.0
+        ],
+        [
+          577.3502691896258,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "outline_flat": [
+        [
+          0.0,
+          2800.0
+        ],
+        [
+          577.3502691896258,
+          2800.0
+        ],
+        [
+          577.3502691896258,
+          3000.0
+        ],
+        [
+          0.0,
+          3000.0
+        ]
+      ],
+      "operations": [
+        {
+          "end": "start",
+          "kind": "straight",
+          "bevel_angle_from_vertical_deg": 0,
+          "tool_included_angle_deg": null,
+          "material_side": "+u",
+          "offset": 0.0,
+          "tip_depth_from_top": null,
+          "axis_local": null,
+          "axis_flat": null,
+          "order": 2,
+          "layer": "OUTER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        },
+        {
+          "end": "end",
+          "kind": "straight",
+          "bevel_angle_from_vertical_deg": 0,
+          "tool_included_angle_deg": null,
+          "material_side": "-u",
+          "offset": 0.0,
+          "tip_depth_from_top": null,
+          "axis_local": null,
+          "axis_flat": null,
+          "order": 2,
+          "layer": "OUTER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        }
+      ],
+      "section_uw": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          577.3502691896258,
+          0.0
+        ],
+        [
+          577.3502691896258,
+          18.0
+        ],
+        [
+          0.0,
+          18.0
+        ]
+      ],
+      "section_area": 10392.304845413264,
+      "volume": 2078460.9690826528,
+      "local_to_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -288.6751345948129
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          618.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_origin": [
+        -288.6751345948129,
+        0.0,
+        618.0
+      ],
+      "world_rotation_columns_uvw": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_to_flat": [
+        [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          2800.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "outer_cut_order": 2,
+      "outer_cut_compensation": "external_in_CAM"
+    },
+    {
+      "part_id": "panel_bottom",
+      "role": "panel",
+      "cell": null,
+      "cell_type": null,
+      "edge": null,
+      "stock_size": [
+        577.3502691896258,
+        200.0,
+        18.0
+      ],
+      "thickness": 18.0,
+      "outline_local": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          577.3502691896258,
+          0.0
+        ],
+        [
+          577.3502691896258,
+          200.0
+        ],
+        [
+          0.0,
+          200.0
+        ]
+      ],
+      "outline_flat": [
+        [
+          0.0,
+          3000.0
+        ],
+        [
+          577.3502691896258,
+          3000.0
+        ],
+        [
+          577.3502691896258,
+          3200.0
+        ],
+        [
+          0.0,
+          3200.0
+        ]
+      ],
+      "operations": [
+        {
+          "end": "start",
+          "kind": "straight",
+          "bevel_angle_from_vertical_deg": 0,
+          "tool_included_angle_deg": null,
+          "material_side": "+u",
+          "offset": 0.0,
+          "tip_depth_from_top": null,
+          "axis_local": null,
+          "axis_flat": null,
+          "order": 2,
+          "layer": "OUTER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        },
+        {
+          "end": "end",
+          "kind": "straight",
+          "bevel_angle_from_vertical_deg": 0,
+          "tool_included_angle_deg": null,
+          "material_side": "-u",
+          "offset": 0.0,
+          "tip_depth_from_top": null,
+          "axis_local": null,
+          "axis_flat": null,
+          "order": 2,
+          "layer": "OUTER_CUT",
+          "orientation": {
+            "face_down": "outer_long",
+            "face_up": "inner_short"
+          }
+        }
+      ],
+      "section_uw": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          577.3502691896258,
+          0.0
+        ],
+        [
+          577.3502691896258,
+          18.0
+        ],
+        [
+          0.0,
+          18.0
+        ]
+      ],
+      "section_area": 10392.304845413264,
+      "volume": 2078460.9690826528,
+      "local_to_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -288.6751345948129
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_origin": [
+        -288.6751345948129,
+        0.0,
+        0.0
+      ],
+      "world_rotation_columns_uvw": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_to_flat": [
+        [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          3000.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "outer_cut_order": 2,
+      "outer_cut_compensation": "external_in_CAM"
+    }
+  ],
+  "exports": {
+    "svg": "production/honeycomb_shelf.svg",
+    "dxf_r12": "production/honeycomb_shelf.dxf",
+    "json": "production/honeycomb_shelf_part_map.json",
+    "outlines_dxf": "production/honeycomb_shelf_outlines.dxf"
+  }
+}

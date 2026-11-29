@@ -1,8 +1,9 @@
 // Export the already cleaned SVG geometry in the same coordinates as the nest.
-module.exports = function cncDxf(nest, parts, scale, withSheets, sheetGap, parser, geometry) {
+function cncDxf(nest, parts, scale, withSheets, sheetGap, parser, geometry) {
     const mm = 25.4 / Number(scale);
     if (!Number.isFinite(mm) || mm <= 0) throw Error('Invalid drawing scale');
     const entities = [];
+    const layers = new Set();
     let height = 0;
     const emit = (element, layer, transform, requireClosed) => {
         const tag = element.tagName.toLowerCase();
@@ -59,6 +60,7 @@ module.exports = function cncDxf(nest, parts, scale, withSheets, sheetGap, parse
         if (points.some(p => !Number.isFinite(p.x) || !Number.isFinite(p.y))) throw Error('Invalid geometry in ' + tag);
         if (points.length < (closed ? 3 : 2)) throw Error('Degenerate contour on ' + layer);
         const output = points.map(p => transform(p)).map(p => ({x:p.x*mm, y:-p.y*mm}));
+        layers.add(layer);
         entities.push(['0','POLYLINE','8',layer,'66','1','70',closed ? '1' : '0','10','0','20','0','30','0', ...output.flatMap(p => ['0','VERTEX','8',layer,'10',String(p.x),'20',String(p.y),'30','0']), '0','SEQEND','8',layer].join('\n'));
     };
     nest.placements.forEach((sheet, sheetIndex) => {
@@ -67,16 +69,35 @@ module.exports = function cncDxf(nest, parts, scale, withSheets, sheetGap, parse
         if (withSheets) source.svgelements.forEach((e, i) => emit(e, 'SHEET_BOUNDARIES', p => ({x:p.x+sx,y:p.y+sy}), i === 0));
         sheet.sheetplacements.forEach((placement, partIndex) => {
             const a = placement.rotation * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
-            parts[placement.source].svgelements.forEach((e, i) => emit(e, `PART_${sheetIndex+1}_${partIndex+1}`, p => ({x:p.x*c-p.y*s+placement.x+sx, y:p.x*s+p.y*c+placement.y+sy}), i === 0));
+            const part = parts[placement.source];
+            const transform = p => ({x:p.x*c-p.y*s+placement.x+sx, y:p.x*s+p.y*c+placement.y+sy});
+            part.svgelements.forEach((e, i) => emit(e, part.machining ? 'OUTER_CUT' : `PART_${sheetIndex+1}_${partIndex+1}`, transform, i === 0));
+            if (part.machining) part.machining.lines.forEach(line => {
+                if (typeof line.layer !== 'string' || !/^[A-Z][A-Z0-9_]{0,63}$/.test(line.layer) || line.points.length !== 2) throw Error('Unsupported machining line');
+                const [a,b] = line.points.map(transform).map(p => ({x:p.x*mm,y:-p.y*mm}));
+                if (![a.x,a.y,b.x,b.y].every(Number.isFinite)) throw Error('Invalid machining coordinates');
+                layers.add(line.layer);
+                entities.push(['0','LINE','8',line.layer,'10',String(a.x),'20',String(a.y),'30','0',
+                    '11',String(b.x),'21',String(b.y),'31','0'].join('\n'));
+            });
         });
         height += bounds.height + (sheetIndex < nest.placements.length - 1 ? Number(sheetGap) : 0);
     });
     if (!entities.length) throw Error('No geometry to export');
-    return ['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','0','ENDSEC','0','SECTION','2','ENTITIES',...entities,'0','ENDSEC','0','EOF',''].join('\n');
+    const table = ['0','SECTION','2','TABLES','0','TABLE','2','LAYER','70',String(layers.size),
+        ...[...layers].flatMap(layer => ['0','LAYER','2',layer,'70','0','62',layer === 'MITER_CUT' ? '1' : '7','6','CONTINUOUS']),
+        '0','ENDTAB','0','ENDSEC'];
+    return ['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','0','ENDSEC',...table,'0','SECTION','2','ENTITIES',...entities,'0','ENDSEC','0','EOF',''].join('\n');
+};
+
+module.exports = function (nest, parts, scale, withSheets, sheetGap, parser, geometry) {
+    if (nest.machiningState || parts.some(p => p.machining)) require('./production-json.js').validateNest(nest, parts, scale);
+    return cncDxf(nest, parts, scale, withSheets, sheetGap, parser, geometry);
 };
 
 // Each non-empty sheet uses the same geometry conversion without the combined layout offset.
 module.exports.sheets = function (nest, parts, scale, withSheets, parser, geometry) {
+    if (nest.machiningState || parts.some(p => p.machining)) require('./production-json.js').validateNest(nest, parts, scale);
     return nest.placements.filter(sheet => sheet.sheetplacements.length).map(sheet =>
-        module.exports({placements:[sheet]}, parts, scale, withSheets, 0, parser, geometry));
+        cncDxf({placements:[sheet]}, parts, scale, withSheets, 0, parser, geometry));
 };

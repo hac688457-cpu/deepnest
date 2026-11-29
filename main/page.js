@@ -330,7 +330,15 @@ ready(async function () {
         return false;
     }
 
-    function saveJSON() {
+    function allowOutlineExport(silent) {
+        if (!require('./production-json.js').hasProduction(window.DeepNest.parts) &&
+            !window.DeepNest.nests.some(n => n.selected && n.machiningState)) return true;
+        if (!silent) dialog.showMessageBoxSync({type:'error', message:'Use CNC DXF R12 for production parts',
+            detail:'This format cannot retain per-part machining operations. Export combined CNC DXF or one file per sheet.'});
+        return false;
+    }
+
+    function saveJSON(silent) {
         var filePath = remote.getGlobal("NEST_DIRECTORY") + "exports.json";
 
         var selected = window.DeepNest.nests.filter(function (n) {
@@ -341,6 +349,7 @@ ready(async function () {
             return false;
         }
 
+        if (!allowOutlineExport(silent)) return false;
         var fileData = JSON.stringify(selected.pop());
         fs.writeFileSync(filePath, fileData);
     }
@@ -754,9 +763,10 @@ ready(async function () {
         dialog.showOpenDialog({
             filters: [
 
-                { name: 'CAD formats', extensions: ['svg', 'ps', 'eps', 'dxf', 'dwg'] },
+                { name: 'CAD / production formats', extensions: ['svg', 'ps', 'eps', 'dxf', 'dwg', 'json'] },
                 { name: 'SVG/EPS/PS', extensions: ['svg', 'eps', 'ps'] },
-                { name: 'DXF/DWG', extensions: ['dxf', 'dwg'] }
+                { name: 'DXF/DWG', extensions: ['dxf', 'dwg'] },
+                { name: 'Honeycomb production v1', extensions: ['json'] }
 
             ],
             properties: ['openFile', 'multiSelections']
@@ -780,7 +790,17 @@ ready(async function () {
         var ext = path.extname(file);
         var filename = path.basename(file);
 
-        if (ext.toLowerCase() == '.svg') {
+        if (ext.toLowerCase() === '.json') {
+            try {
+                const production = require('./production-json.js');
+                if (fs.statSync(file).size > production.MAX_BYTES) throw Error('Production JSON exceeds 16 MiB');
+                production.importProduction(window.DeepNest, fs.readFileSync(file, 'utf8'), filename, config.getSync('scale'));
+                refreshImports();
+            } catch (error) {
+                dialog.showMessageBoxSync({type:'error', message:'Production JSON import failed', detail:error.message});
+            }
+        }
+        else if (ext.toLowerCase() == '.svg') {
             readFile(file);
         }
         else {
@@ -887,6 +907,10 @@ ready(async function () {
     function importData(data, filename, dirpath, scalingFactor, dxfFlag) {
         window.DeepNest.importsvg(filename, dirpath, data, scalingFactor, dxfFlag);
 
+        refreshImports();
+    }
+
+    function refreshImports() {
         window.DeepNest.imports.forEach(function (im) {
             im.selected = false;
         });
@@ -1175,7 +1199,7 @@ ready(async function () {
             });
             stop.className = 'button stop disabled';
 
-            saveJSON();
+            saveJSON(true);
 
             setTimeout(function () {
                 stop.className = 'button start';
@@ -1225,10 +1249,11 @@ ready(async function () {
     var exportbutton = document.querySelector('#export');
 
     var exportjson = document.querySelector('#exportjson');
-    exportjson.onclick = saveJSON();
+    exportjson.onclick = function () { saveJSON(); };
 
     var exportsvg = document.querySelector('#exportsvg');
     exportsvg.onclick = function () {
+        if (!allowOutlineExport()) return false;
 
         var fileName = dialog.showSaveDialogSync({
             title: 'Export deepnest SVG',
@@ -1287,6 +1312,7 @@ ready(async function () {
 
     var exportdxf = document.querySelector('#exportdxf');
     exportdxf.onclick = function () {
+        if (!allowOutlineExport()) return false;
         var fileName = dialog.showSaveDialogSync({
             title: 'Export deepnest DXF',
             filters: [
@@ -1408,6 +1434,7 @@ ready(async function () {
 
     // nest save
     var exportNest = function (n, dxf) {
+        if (!allowOutlineExport()) throw Error("Production operations require CNC DXF R12");
 
         var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
 

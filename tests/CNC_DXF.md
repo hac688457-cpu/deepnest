@@ -69,3 +69,80 @@ open dialog unavailable; a private bus and memory-backed GTK settings made it
 appear. GTK needed a second Enter after accepting the location. Automation uses
 `--no-sandbox`; the distributed executable has no such launcher flag. The
 separate-sheet command is covered by the preceding test with mocked dialogs.
+
+## Honeycomb production JSON v1
+
+Import → **Honeycomb production v1** (or CAD / production formats), then select
+`honeycomb_shelf_part_map.json`. This file is self-contained: no companion SVG,
+conversion server, exported path lookup or archived Python execution is used.
+The adapter accepts `model=honeycomb_shelf`, `model_version=2`,
+`production_schema_version=1`, `units=mm`. It checks unique IDs, finite bounded
+numbers, counts, rectangular local outlines, stock dimensions, translated flat
+coordinates and both end-operation records. Unsupported schemas/operations,
+inconsistent coordinates, files over 16 MiB, more than 10,000 parts, coordinates
+outside ±10,000,000 mm and stock dimensions outside 0.001…1,000,000 mm are refused.
+A contour that the existing parser cannot retain is refused atomically too.
+These caps are input limits, not promises of solver capacity.
+
+Only closed stock outlines enter nesting. Each source part retains its own
+`partId`, import-scoped `productionId` and immutable `machining` record:
+`{version:1, lines:[{layer, points:[{x,y},{x,y}]}]}` in parser units.
+The adapter converts local Cartesian Y to SVG Y once. Parsing each outline
+separately avoids containment and grouping; equal outlines with different
+operations remain distinct. Reimporting a file creates distinct source identities.
+Quantity copies retain the same source operations. `straight` creates no line.
+MITER_CUT intentionally coincides with an OUTER_CUT edge and is never merged
+into the outline or included in solver spacing geometry.
+
+Add physical sheets and choose spacing, sheet margin and rotations yourself.
+Run nesting, then use **CNC DXF R12 (mm)** for combined output or
+**CNC DXF R12 - one file per sheet** for separate files. Production outlines are
+closed `OUTER_CUT` POLYLINEs, miter axes are `MITER_CUT` LINEs. Both use the same
+rotation/translation/sheet-origin/scale/Y transform. R12 includes a layer table.
+Ordinary parts in a mixed job keep their `PART_*` layers; optional sheet outlines
+keep `SHEET_BOUNDARIES`. Each separate file starts at its own sheet origin;
+combined output retains the configured inter-sheet export gap.
+
+Every requested part instance must be placed. Incomplete production/mixed jobs
+are refused. Changing the source list, sorting it after nesting, changing qty,
+sheet designation or drawing scale requires a fresh nesting result. Production
+parts cannot serve as sheets. SVG, legacy converted DXF and legacy nest JSON
+export explicitly refuse production jobs because they cannot preserve operations;
+the legacy automatic nest JSON save on Stop is skipped for these jobs. Keep the
+source production JSON and rerun nesting when needed. Ordinary jobs retain the
+existing exporters and autosave.
+
+Обработка: наружная длинная грань вниз. Сначала MITER_CUT — идеальная острая
+V60, кончик до нижней плоскости; затем OUTER_CUT с внешней компенсацией в CAM.
+Реальные зазоры, выход вдоль концов, крепление, фактический инструмент,
+плоский кончик и пробный рез — ответственность CAM. Расчётный боковой выход
+не гарантирует безопасный spacing. Автоматических ограничений spacing нет.
+Это не G-code и не автоматически machining-ready раскрой.
+
+Targeted checks:
+
+```sh
+node tests/production-json.test.cjs
+node tests/cnc-dxf.test.cjs
+NODE_PATH=/isolated/dependencies/node_modules node tests/sheet-margin.test.cjs
+NODE_PATH=/isolated/dependencies/node_modules DISPLAY=:98 \
+  DEEPNEST_APP=/isolated/package/deepnest-v1.5.6 node tests/electron-production.cjs
+# Repeat with CASE=mixed and with UNITS=inch.
+PYTHONPATH=/isolated/python python3 -B tests/audit-production-dxf.py /printed/root/output
+NODE_PATH=/isolated/dependencies/node_modules DISPLAY=:99 \
+  DEEPNEST_APP=/isolated/package/deepnest-v1.5.6 \
+  dbus-run-session -- node tests/electron-production-native.cjs
+```
+
+The production Electron test uses isolated profiles, the actual parser/native
+solver and menu handlers, with substituted dialogs. It checks sorting, repeat
+imports, qty, equal rectangles with 0/1/2 miters and different ends, mixed ordinary
+parts, refused legacy formats, partial/stale results and atomic parser failure.
+The native test additionally drives real GTK open/save/folder dialogs using
+`XDOTOOL` (and its libraries via `LD_LIBRARY_PATH`). Never run it on `:0`.
+The independent audit requires ezdxf/shapely and compares every original JSON
+corner/axis with its exported coordinates, counts, R12 audit, margin and spacing.
+The Node checks cover 0/90/180/270/37.25° at four drawing scales, nonzero origins,
+multiple sheets and gaps. Fixture provenance and pure regeneration are recorded
+in `tests/fixtures/honeycomb/README.md`. These checks do not replace CAM review
+or a real test cut.
